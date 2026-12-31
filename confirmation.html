@@ -1,0 +1,212 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Confirmation — Ceylon Gem Bureau</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-sapphire': '#071629',
+        'champagne-gold': '#D6B16A',
+        'ivory': '#F7F3EC',
+        'charcoal': '#191919',
+        'white': '#FFFFFF',
+        'sapphire-deep': '#0D1C2F',
+        'sapphire-tint': '#EBF1FF',
+        'gold-deep': '#5C4203',
+        'gold-tint': '#FFEFD6',
+        'primary': '#071629',
+        'on-primary': '#FFFFFF',
+        'secondary': '#D6B16A',
+        'on-secondary': '#191919',
+        'surface': '#F7F3EC',
+        'on-surface': '#191919',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#F4F0E9',
+        'surface-container-high': '#E6E2DB',
+        'on-surface-variant': '#605E59',
+        'outline': '#93908B',
+        'outline-variant': '#E6E2DB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '220ms',
+        'image-reveal': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+
+<style id="cgb-responsive-guard">
+html,body{max-width:100%;overflow-x:hidden}img,video,iframe{max-width:100%}*{box-sizing:border-box} @media(max-width:400px){body{min-width:0!important}} @media(min-width:769px) and (max-width:1100px){body{min-width:0!important}}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <header class="bg-primary text-on-primary border-b border-secondary/30">
+    <div class="max-w-7xl 2xl:max-w-[1600px] mx-auto px-gutter-sm sm:px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-sm">
+      <a href="index.html" class="flex flex-col min-w-0">
+        <span class="font-display text-headline-md tracking-wider text-on-primary uppercase truncate" data-design-text-token="headline-md">Ceylon Gem Bureau</span>
+        <span class="font-label text-label-sm text-secondary uppercase tracking-widest truncate">Beruwala · Sri Lanka</span>
+      </a>
+      <a href="index.html" class="font-label text-label-sm uppercase text-secondary hover:text-on-primary transition-colors shrink-0">
+        Return to Boutique
+      </a>
+    </div>
+  </header>
+
+  <main class="min-h-[1024px] max-w-3xl mx-auto px-gutter-sm sm:px-gutter-md py-section overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <section class="bg-surface-container-low border border-outline-variant p-gutter-md sm:p-gutter-xl flex flex-col gap-gutter-lg text-center items-center">
+      <div class="w-16 h-16 rounded-full bg-sapphire-tint flex items-center justify-center text-primary">
+        <span class="material-symbols-outlined text-display-md" aria-hidden="true">verified</span>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm uppercase text-gold-deep tracking-widest">Demonstration Order Recorded</span>
+        <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface" data-design-text-token="display-md">Thank You, Amaya</h1>
+        <p class="font-body text-body-md text-on-surface-variant max-w-md mx-auto">
+          This is a prototype confirmation preview. No real payment was processed and no live charge occurred.
+        </p>
+      </div>
+
+      <div class="w-full bg-surface border border-outline-variant p-gutter-md sm:p-gutter-lg text-left flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+          <div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Reference Number</span>
+            <p class="font-mono text-mono-md text-on-surface">#CGB-2026-8419</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Dispatch Origin</span>
+            <p class="font-body text-body-md text-on-surface">Beruwala Vault, Sri Lanka</p>
+          </div>
+          <div>
+            <span class="font-label text-label-sm uppercase text-on-surface-variant">Demo Method</span>
+            <p id="confirm-gateway" class="font-body text-body-md text-on-surface">PayHere (Demo)</p>
+          </div>
+        </div>
+
+        <div id="confirm-items" class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface">Natural Blue Sapphire (12.45 Carat)</span>
+            <span class="font-body text-body-md font-bold tabular-nums shrink-0">LKR 425,000</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface">Royal Blue Sapphire Ring (18K Gold)</span>
+            <span class="font-body text-body-md font-bold tabular-nums shrink-0">LKR 185,000</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant font-title text-title-lg text-on-surface">
+          <span>Demo Order Total</span>
+          <span id="confirm-total" class="tabular-nums">LKR 610,000</span>
+        </div>
+      </div>
+
+      <div class="w-full sm:w-auto flex flex-col sm:flex-row items-center justify-center gap-gutter-md pt-gutter-sm">
+        <a href="index.html" class="w-full sm:w-auto text-center bg-primary text-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase hover:bg-sapphire-deep transition-colors">
+          Continue Exploring
+        </a>
+        <a href="product.html" class="w-full sm:w-auto text-center border border-primary text-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase hover:bg-primary hover:text-on-primary transition-colors">
+          Inspect Gemstones
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    try {
+      const gw = localStorage.getItem('cgb_gateway');
+      if (gw) {
+        const gwEl = document.getElementById('confirm-gateway');
+        if (gwEl) gwEl.textContent = gw;
+      }
+      const savedBag = JSON.parse(localStorage.getItem('cgb_bag') || '[]');
+      if (savedBag.length) {
+        const itemsEl = document.getElementById('confirm-items');
+        const totalEl = document.getElementById('confirm-total');
+        const subtotal = savedBag.reduce((s, i) => s + (i.price || 0) * (i.qty || 1), 0);
+        if (itemsEl) {
+          itemsEl.innerHTML = savedBag.map(item => `
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-body text-body-md text-on-surface">${item.name}${(item.qty || 1) > 1 ? ' × ' + item.qty : ''}</span>
+              <span class="font-body text-body-md font-bold tabular-nums shrink-0">LKR ${((item.price || 0) * (item.qty || 1)).toLocaleString('en-US')}</span>
+            </div>
+          `).join('');
+        }
+        if (totalEl) totalEl.textContent = 'LKR ' + subtotal.toLocaleString('en-US');
+      }
+    } catch (e) {}
+  </script>
+
+
+</body></html>

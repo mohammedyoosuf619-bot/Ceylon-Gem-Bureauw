@@ -1,0 +1,460 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Bag — Ceylon Gem Bureau</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'midnight-sapphire': '#071629',
+        'champagne-gold': '#D6B16A',
+        'ivory': '#F7F3EC',
+        'charcoal': '#191919',
+        'white': '#FFFFFF',
+        'sapphire-deep': '#0D1C2F',
+        'sapphire-tint': '#EBF1FF',
+        'gold-deep': '#5C4203',
+        'gold-tint': '#FFEFD6',
+        'primary': '#071629',
+        'on-primary': '#FFFFFF',
+        'secondary': '#D6B16A',
+        'on-secondary': '#191919',
+        'surface': '#F7F3EC',
+        'on-surface': '#191919',
+        'surface-container-low': '#FFFFFF',
+        'surface-container': '#F4F0E9',
+        'surface-container-high': '#E6E2DB',
+        'on-surface-variant': '#605E59',
+        'outline': '#93908B',
+        'outline-variant': '#E6E2DB',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '6px',
+        'lg': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Lato"', 'sans-serif'],
+        'body': ['"Lato"', 'sans-serif'],
+        'label': ['"Lato"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '500' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1.4px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '220ms',
+        'image-reveal': '600ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'image-reveal': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+        'image-reveal': 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes pageFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    main { animation: pageFadeIn 0.45s ease-out both; }
+    .nav-link-underline { position: relative; padding-bottom: 4px; }
+    .nav-link-underline::after {
+      content: ""; position: absolute; left: 0; bottom: 0; width: 100%; height: 1px;
+      background-color: #D6B16A; transform: scaleX(0); transform-origin: left center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-link-underline:hover::after, .nav-link-underline:focus-visible::after { transform: scaleX(1); }
+    @media (prefers-reduced-motion: reduce) { main { animation: none !important; } }
+  </style>
+
+<style id="cgb-responsive-guard">
+html,body{max-width:100%;overflow-x:hidden}img,video,iframe{max-width:100%}*{box-sizing:border-box} @media(max-width:400px){body{min-width:0!important}} @media(min-width:769px) and (max-width:1100px){body{min-width:0!important}}
+</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="bg-primary text-on-primary border-b border-secondary/30 py-gutter-xs px-gutter-md text-center">
+    <p class="font-label text-label-sm uppercase tracking-widest" data-design-text-token="label-sm">
+      Beruwala, Sri Lanka · Natural Ceylon Sapphires &amp; Fine Jewellery · Insured Worldwide Dispatch
+    </p>
+  </div>
+
+  <header class="sticky top-0 z-30 bg-primary/95 text-on-primary border-b border-secondary/20">
+    <div class="max-w-7xl 2xl:max-w-[1600px] mx-auto px-gutter-sm sm:px-gutter-md lg:px-gutter-md 2xl:px-page-margin h-20 flex items-center justify-between gap-gutter-xs sm:gap-gutter-md">
+      <button id="mobile-menu-btn" type="button" aria-label="Open navigation menu" aria-expanded="false" class="lg:hidden w-10 h-10 flex items-center justify-center text-on-primary hover:text-secondary transition-colors cursor-pointer shrink-0">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+      </button>
+
+      <a href="index.html" class="flex flex-col items-start min-w-0 shrink-0">
+        <span class="font-display text-title-lg sm:text-headline-md tracking-wider text-on-primary uppercase truncate">Ceylon Gem Bureau</span>
+        <span class="font-label text-label-sm text-secondary uppercase tracking-widest truncate">Beruwala · Sri Lanka</span>
+      </a>
+
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-sm 2xl:gap-gutter-lg">
+        <a href="index.html" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">Home</a>
+        <a href="categories.html" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">Categories</a>
+        <a href="catalogue.html?collection=gemstones" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">Gemstones</a>
+        <a href="catalogue.html?collection=jewellery" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">Gold Jewellery</a>
+        <a href="silver.html" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">Silver Jewellery</a>
+        <a href="tours.html" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">Gem Tours</a>
+        <a href="about.html" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">About Us</a>
+        <a href="contact.html" class="nav-link-underline font-label text-label-sm uppercase text-on-primary hover:text-secondary transition-colors whitespace-nowrap">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0">
+        <button id="open-search-btn" type="button" aria-label="Search gemstones and jewellery" class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-on-primary hover:text-secondary transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+        </button>
+        <button id="open-account-btn" type="button" aria-label="Collector Account" class="hidden sm:flex w-9 h-9 sm:w-10 sm:h-10 items-center justify-center text-on-primary hover:text-secondary transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">person</span>
+        </button>
+        <a href="wishlist.html" aria-label="Wishlist" class="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-on-primary hover:text-secondary transition-colors">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+          <span class="absolute top-0 right-0 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">2</span>
+        </a>
+        <a href="bag.html" aria-label="Shopping Bag" class="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-secondary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">shopping_bag</span>
+          <span id="header-bag-count" class="absolute top-0 right-0 inline-flex items-center justify-center min-w-4 h-4 px-gutter-xs rounded-full bg-secondary text-on-secondary font-label text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="min-h-[1024px] max-w-7xl 2xl:max-w-[1600px] mx-auto px-gutter-sm sm:px-gutter-md lg:px-page-margin py-section overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="mb-gutter-xl border-b border-outline-variant pb-gutter-lg">
+      <span class="font-label text-label-sm uppercase text-gold-deep tracking-widest">Beruwala Vault Selection</span>
+      <h1 class="font-display text-display-md-mobile lg:text-display-md text-on-surface mt-gutter-xs" data-design-text-token="display-md">Shopping Bag</h1>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Bag Items List -->
+      <section class="lg:col-span-8 flex flex-col gap-gutter-md" id="bag-list">
+        <!-- Populated by JS -->
+      </section>
+
+      <!-- Order Summary -->
+      <aside class="lg:col-span-4 bg-surface-container-low border border-outline-variant p-gutter-md sm:p-gutter-lg flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-md text-on-surface border-b border-outline-variant pb-gutter-sm">Summary</h2>
+        <dl class="flex flex-col gap-gutter-sm font-body text-body-md">
+          <div class="flex justify-between">
+            <dt class="text-on-surface-variant">Subtotal (Demo)</dt>
+            <dd id="bag-subtotal" class="font-bold tabular-nums">LKR 610,000</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-on-surface-variant">Insured Armoured Dispatch</dt>
+            <dd class="text-success font-bold">Complimentary</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-on-surface-variant">Gemmological Certificate</dt>
+            <dd class="text-on-surface">Included</dd>
+          </div>
+          <div class="flex justify-between pt-gutter-md border-t border-outline-variant font-title text-title-lg text-on-surface">
+            <dt>Estimated Total</dt>
+            <dd id="bag-total" class="tabular-nums">LKR 610,000</dd>
+          </div>
+        </dl>
+
+        <a id="checkout-cta-btn" href="checkout.html" class="w-full text-center bg-primary text-on-primary py-gutter-md px-gutter-xl font-label text-label-lg uppercase hover:bg-sapphire-deep transition-colors">
+          Proceed to Checkout
+        </a>
+        <p class="font-body text-body-md text-on-surface-variant text-center">
+          Demonstration shopping bag. Prices shown are fictional sample data.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Elegant Footer -->
+  <footer class="bg-primary text-on-primary border-t border-secondary/30 pt-section pb-24">
+    <div class="max-w-7xl 2xl:max-w-[1600px] mx-auto px-gutter-sm sm:px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-secondary/20">
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-display text-headline-md uppercase tracking-wider text-on-primary">Ceylon Gem Bureau</span>
+        <p class="font-body text-body-md text-on-primary/80">China Fort Gem Market, Beruwala 12070, Sri Lanka.</p>
+        <p class="font-body text-body-md text-secondary">Private Viewings by Appointment</p>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm uppercase text-secondary mb-gutter-xs">Collections</span>
+        <a href="catalogue.html?collection=gemstones" class="font-body text-body-md text-on-primary/80 hover:text-secondary transition-colors">Precious Gemstones</a>
+        <a href="catalogue.html?collection=jewellery" class="font-body text-body-md text-on-primary/80 hover:text-secondary transition-colors">Gold Jewellery</a>
+        <a href="silver.html" class="font-body text-body-md text-on-primary/80 hover:text-secondary transition-colors">Silver Jewellery</a>
+        <a href="tours.html" class="font-body text-body-md text-on-primary/80 hover:text-secondary transition-colors">Gem Tours &amp; Experiences</a>
+      </div>
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm uppercase text-secondary mb-gutter-xs">Client Experience</span>
+        <a href="wishlist.html" class="font-body text-body-md text-on-primary/80 hover:text-secondary">Wishlist</a>
+        <a href="bag.html" class="font-body text-body-md text-on-primary/80 hover:text-secondary">Shopping Bag</a>
+        <a href="checkout.html" class="font-body text-body-md text-on-primary/80 hover:text-secondary">Insured Checkout</a>
+      </div>
+      <div class="flex flex-col gap-gutter-sm">
+        <span class="font-label text-label-sm uppercase text-secondary">Connect</span>
+        <div class="flex flex-wrap items-center gap-gutter-sm text-on-primary/85">
+          <a href="#instagram" aria-label="Instagram" title="Instagram" class="w-10 h-10 inline-flex items-center justify-center border border-secondary/30 text-on-primary/85 hover:border-secondary hover:text-secondary hover:scale-110 transition-all duration-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </a>
+          <a href="#facebook" aria-label="Facebook" title="Facebook" class="w-10 h-10 inline-flex items-center justify-center border border-secondary/30 text-on-primary/85 hover:border-secondary hover:text-secondary hover:scale-110 transition-all duration-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.6V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.3v8h3.2z"></path></svg>
+          </a>
+          <a href="#tiktok" aria-label="TikTok" title="TikTok" class="w-10 h-10 inline-flex items-center justify-center border border-secondary/30 text-on-primary/85 hover:border-secondary hover:text-secondary hover:scale-110 transition-all duration-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"></path></svg>
+          </a>
+          <a href="#youtube" aria-label="YouTube" title="YouTube" class="w-10 h-10 inline-flex items-center justify-center border border-secondary/30 text-on-primary/85 hover:border-secondary hover:text-secondary hover:scale-110 transition-all duration-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"></path></svg>
+          </a>
+          <a href="#x" aria-label="X (Twitter)" title="X (Twitter)" class="w-10 h-10 inline-flex items-center justify-center border border-secondary/30 text-on-primary/85 hover:border-secondary hover:text-secondary hover:scale-110 transition-all duration-300">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl 2xl:max-w-[1600px] mx-auto px-gutter-sm sm:px-gutter-md lg:px-page-margin pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-primary/70 font-body text-body-md">
+      <p>© 2026 Ceylon Gem Bureau. All rights reserved.</p>
+      <p>Prices and specifications shown are fictional demonstration data.</p>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Concierge Button -->
+  <a href="contact.html#whatsapp" aria-label="Chat with Ceylon Gem Bureau on WhatsApp" class="fixed bottom-5 right-5 z-40 inline-flex items-center gap-gutter-sm bg-primary text-on-primary border border-secondary px-gutter-md py-gutter-sm rounded-full shadow-lg hover:bg-sapphire-deep transition-colors">
+    <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">chat</span>
+    <span class="font-label text-label-sm uppercase hidden sm:inline">WhatsApp Concierge</span>
+  </a>
+
+  <!-- Full-Screen Mobile Navigation Overlay -->
+  <dialog id="mobile-nav-drawer" aria-labelledby="mobile-nav-title" class="m-0 h-[1024px] max-h-none w-full max-w-none bg-primary text-on-primary p-0 backdrop:bg-primary/90" data-stitch-vh="h-[1024px]===h-screen">
+    <div class="min-h-[1024px] flex flex-col justify-between p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <header class="flex items-center justify-between border-b border-secondary/20 pb-gutter-md">
+        <div>
+          <span id="mobile-nav-title" class="font-display text-headline-md uppercase tracking-wider text-on-primary">Ceylon Gem Bureau</span>
+          <p class="font-label text-label-sm text-secondary uppercase tracking-widest">Beruwala · Sri Lanka</p>
+        </div>
+        <button id="close-mobile-menu-btn" type="button" aria-label="Close navigation menu" class="w-11 h-11 flex items-center justify-center border border-secondary/40 text-on-primary hover:border-secondary cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <nav aria-label="Mobile Navigation" class="flex flex-col gap-gutter-md py-gutter-xl">
+        <a href="index.html" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">Home</a>
+        <a href="categories.html" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">Categories</a>
+        <a href="catalogue.html?collection=gemstones" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">Gemstones</a>
+        <a href="catalogue.html?collection=jewellery" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">Gold Jewellery</a>
+        <a href="silver.html" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">Silver Jewellery</a>
+        <a href="tours.html" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">Gem Tours</a>
+        <a href="about.html" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">About Us</a>
+        <a href="contact.html" class="mobile-nav-link font-display text-display-md-mobile text-on-primary hover:text-secondary transition-colors">Contact</a>
+      </nav>
+      <footer class="border-t border-secondary/20 pt-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <a href="wishlist.html" class="mobile-nav-link text-center border border-secondary/40 text-on-primary py-gutter-sm px-gutter-md font-label text-label-sm uppercase hover:border-secondary">Wishlist</a>
+          <a href="bag.html" class="mobile-nav-link text-center bg-secondary text-on-secondary py-gutter-sm px-gutter-md font-label text-label-sm uppercase hover:bg-gold-tint">Shopping Bag</a>
+        </div>
+        <p class="font-body text-body-md text-on-primary/70 text-center">China Fort Gem Market, Beruwala 12070</p>
+      </footer>
+    </div>
+  </dialog>
+
+  <!-- Collector Account Modal -->
+  <dialog id="account-modal" aria-labelledby="account-modal-title" class="m-auto w-[calc(100%-2rem)] max-w-md bg-surface-container-low text-on-surface border border-outline-variant p-gutter-lg shadow-2xl backdrop:bg-primary/70">
+    <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md mb-gutter-md">
+      <div>
+        <span class="font-label text-label-sm uppercase text-gold-deep tracking-widest">Private Client Vault</span>
+        <h2 id="account-modal-title" class="font-headline text-headline-md text-on-surface mt-gutter-xs">Collector Access</h2>
+      </div>
+      <button id="close-account-btn" type="button" aria-label="Close account modal" class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface hover:border-primary cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Access your saved Ceylon gemstones, review your Beruwala selection, or schedule a private viewing with our gemmologists.
+    </p>
+    <div class="flex flex-col gap-gutter-sm">
+      <a href="wishlist.html" class="w-full text-center bg-primary text-on-primary py-gutter-sm px-gutter-md font-label text-label-sm uppercase hover:bg-sapphire-deep transition-colors">View Saved Wishlist</a>
+      <a href="bag.html" class="w-full text-center border border-primary text-primary py-gutter-sm px-gutter-md font-label text-label-sm uppercase hover:bg-primary hover:text-on-primary transition-colors">Open Shopping Bag</a>
+      <a href="contact.html" class="w-full text-center border border-outline-variant text-on-surface py-gutter-sm px-gutter-md font-label text-label-sm uppercase hover:border-primary transition-colors">Book Private Viewing</a>
+    </div>
+  </dialog>
+
+  <!-- Interactive Search Overlay Modal -->
+  <dialog id="search-modal" aria-labelledby="search-modal-title" class="m-auto w-[calc(100%-2rem)] max-w-2xl bg-surface-container-low text-on-surface border border-outline-variant p-gutter-lg shadow-2xl backdrop:bg-primary/70">
+    <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-md mb-gutter-md">
+      <h2 id="search-modal-title" class="font-headline text-headline-md text-on-surface">Search the Beruwala Vault</h2>
+      <button id="close-search-btn" type="button" aria-label="Close search" class="w-10 h-10 flex items-center justify-center border border-outline-variant text-on-surface hover:border-primary cursor-pointer">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="flex items-center gap-gutter-sm border border-outline-variant bg-surface px-gutter-md py-gutter-sm mb-gutter-md focus-within:border-primary">
+      <span class="material-symbols-outlined text-on-surface-variant" aria-hidden="true">search</span>
+      <input id="vault-search-input" type="search" placeholder="Search Blue Sapphire, Padparadscha, Engagement Ring..." class="w-full bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+    </div>
+    <div id="vault-search-results" class="max-h-80 overflow-y-auto flex flex-col gap-gutter-sm"></div>
+  </dialog>
+
+  <script data-stitch-original-script="12dedf55dad3cf5e===../../images/gem_blue_sapphire.jpg|||a683119a625eb03d===../../images/jewel_royal_ring.jpg|||12dedf55dad3cf5e===../../images/gem_blue_sapphire.jpg|||930d2b7c540910ea===../../images/gem_pink_sapphire.jpg|||4e134315057b123c===../../images/gem_yellow_sapphire.jpg|||58e4b1ac65a543fc===../../images/gem_red_garnet.jpg|||c6fb408db6722b6e===../../images/gem_padparadscha.jpg|||1edb8cefb46d962a===../../images/gem_white_sapphire.jpg|||a683119a625eb03d===../../images/jewel_royal_ring.jpg|||83c7a14240508c9e===../../images/jewel_pink_necklace.jpg|||fd27407dd2a5f65a===../../images/jewel_sapphire_earrings.jpg|||7f67c4168741d1e1===../../images/jewel_engagement_ring.jpg|||45c1c667deaa8f45===../../images/silver_ring.jpg|||eb5453abedd67c7e===../../images/silver_necklace.jpg|||0368f655ba6b5ead===../../images/silver_earrings.jpg|||c5ca1955b9bb69d9===../../images/silver_bracelet.jpg|||424431d57ecedcba===../../images/silver_pendant.jpg|||d1b11dc41a04770c===../../images/silver_set.jpg">
+    let items = [
+      { name: 'Natural Blue Sapphire', spec: '12.45 Carat · Oval Cut', price: 425000, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBuD2-XNs85ghUsE501hnDCViiDz8jKAVXXx_hiXkatwxqXh8WiGuxwsWTBjrdWVReGhz5V1prRW1eaZ4iNy2FfRTAw2JYUQin39tbcwxsPIZQOwjiXvhgrD9HkBAEpf_t84BK4HnpLyNjejxI3W8Iok1GP3G3DdsHJr3uYVqKUMGS5uy1VYeEhB4LcRjwBDJAHNUTb7GIsPtCW3aVndPomGv5oNR_17tovk_z7eKj0CXk_7G2PjfwiYTmhHA', qty: 1 },
+      { name: 'Royal Blue Sapphire Ring', spec: '18K Champagne Gold Setting', price: 185000, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDJqao3IaRbaWcBXy2h5Qz4aUSDgfmJcVffC8qKn14Y2AcBAgPc7NHYT-k3LFx95YdRT_0PV7kkct4Y5p6x6i-EEy1H7-fMk_lgtcBaIve2bKNe7kAC9ptfvtr8HWulfLRh1nrmHUE8KRQTA1orATXORcCEkC9nnAWHda0Iw3MqYUMdEB_nZarmOKzHOptkUEwKIZRMRQTXhPL6te0yY8ByureectXTAbaKydkkYerXkcwkE2Gi_PKg2y5s', qty: 1 }
+    ];
+    try {
+      const saved = localStorage.getItem('cgb_bag');
+      if (saved) items = JSON.parse(saved);
+    } catch (e) {}
+
+    function renderBag() {
+      const list = document.getElementById('bag-list');
+      const checkoutBtn = document.getElementById('checkout-cta-btn');
+      const subtotal = items.reduce((s, i) => s + i.price * i.qty, 0);
+      const count = items.reduce((s, i) => s + i.qty, 0);
+      document.getElementById('header-bag-count').textContent = count;
+      document.getElementById('bag-subtotal').textContent = 'LKR ' + subtotal.toLocaleString('en-US');
+      document.getElementById('bag-total').textContent = 'LKR ' + subtotal.toLocaleString('en-US');
+
+      if (!items.length) {
+        list.innerHTML = '<div class="bg-surface-container-low border border-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md"><p class="font-headline text-headline-md text-on-surface">Your shopping bag is currently empty.</p><p class="font-body text-body-md text-on-surface-variant">Explore our Beruwala vault of natural Ceylon sapphires and fine jewellery.</p><a href="catalogue.html" class="bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-sm uppercase hover:bg-sapphire-deep transition-colors">Browse Catalogue</a></div>';
+        if (checkoutBtn) {
+          checkoutBtn.classList.add('pointer-events-none', 'opacity-50');
+          checkoutBtn.setAttribute('aria-disabled', 'true');
+        }
+        return;
+      }
+
+      if (checkoutBtn) {
+        checkoutBtn.classList.remove('pointer-events-none', 'opacity-50');
+        checkoutBtn.removeAttribute('aria-disabled');
+      }
+
+      list.innerHTML = items.map((item, idx) => `
+        <article class="bg-surface-container-low border border-outline-variant p-gutter-sm sm:p-gutter-md flex flex-col sm:flex-row gap-gutter-md sm:gap-gutter-lg items-start sm:items-center">
+          <img src="${item.img}" alt="${item.name}" class="w-24 h-24 sm:w-28 sm:h-28 object-cover border border-outline-variant bg-surface shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs min-w-0">
+            <span class="font-mono text-mono-md text-on-surface-variant">${item.spec}</span>
+            <h3 class="font-headline text-headline-md text-on-surface">${item.name}</h3>
+            <p class="font-title text-title-md text-primary tabular-nums">LKR ${item.price.toLocaleString('en-US')}</p>
+          </div>
+          <div class="flex items-center gap-gutter-md w-full sm:w-auto justify-between sm:justify-end">
+            <div class="flex items-center border border-outline-variant">
+              <button type="button" onclick="updateQty(${idx}, -1)" aria-label="Decrease quantity" class="w-10 h-10 flex items-center justify-center hover:bg-surface-container cursor-pointer">-</button>
+              <span class="w-9 text-center font-mono text-mono-md tabular-nums">${item.qty}</span>
+              <button type="button" onclick="updateQty(${idx}, 1)" aria-label="Increase quantity" class="w-10 h-10 flex items-center justify-center hover:bg-surface-container cursor-pointer">+</button>
+            </div>
+            <button type="button" onclick="removeItem(${idx})" aria-label="Remove item" class="w-10 h-10 flex items-center justify-center text-on-surface-variant hover:text-error cursor-pointer">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">delete</span>
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function updateQty(idx, delta) {
+      items[idx].qty = Math.max(1, items[idx].qty + delta);
+      try { localStorage.setItem('cgb_bag', JSON.stringify(items)); } catch (e) {}
+      renderBag();
+    }
+    function removeItem(idx) {
+      items.splice(idx, 1);
+      try { localStorage.setItem('cgb_bag', JSON.stringify(items)); } catch (e) {}
+      renderBag();
+    }
+    const vaultCatalog = [
+      { slug: 'blue-sapphire', name: 'Natural Blue Sapphire', spec: '12.45 Carat · Oval Cut', price: 'LKR 425,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBuD2-XNs85ghUsE501hnDCViiDz8jKAVXXx_hiXkatwxqXh8WiGuxwsWTBjrdWVReGhz5V1prRW1eaZ4iNy2FfRTAw2JYUQin39tbcwxsPIZQOwjiXvhgrD9HkBAEpf_t84BK4HnpLyNjejxI3W8Iok1GP3G3DdsHJr3uYVqKUMGS5uy1VYeEhB4LcRjwBDJAHNUTb7GIsPtCW3aVndPomGv5oNR_17tovk_z7eKj0CXk_7G2PjfwiYTmhHA' },
+      { slug: 'pink-sapphire', name: 'Natural Pink Sapphire', spec: '8.20 Carat · Oval Cut', price: 'LKR 320,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBwbyC1-v7gJsNUI40uwhct19vFeTSK-2LdQES6HMpYhB0EV9K3f7RyebrytOhEOZbtVb1lGI6jjrpb7epYBWiwx4GWoCObdnnV4u0C9meYgbsk2zbsGv8BGwNazbg-O01nyR2t1OV_5_3swV35x078GjH2b7Dj7SN8BtxbmUc-1UnM7qdGvntUYwYDzF4Du1bES1T5E_eLxcCNM-gkEye_pE4_rkN5DbIKniXsH2fqsjoGRJs0MUdU9RV30A' },
+      { slug: 'yellow-sapphire', name: 'Natural Yellow Sapphire', spec: '5.75 Carat · Cushion Cut', price: 'LKR 280,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBCu0hBp-j0Wbcnu1BajvmF3aCeLNYrIlVNPmsKKYL2qR7W1ODbGe_aSeOw8PNvOJ1f5mtzd1QaOu9wBXVYQLyt-ngUC75dxONtBYLn-TQMPqHWtzx3xn7Mpv5PMjOstIIdfR3PxuWOYwWA30yK4G9unkAujLTMgC5TDbQiVTcGcuxjzUzY2XrSJJuCBOg3c0bCOt1y0hePy0LHoDQ0uH-LgIsDRP0r8Pi717RIZpCS95uA7uiPmycwXTqncct6' },
+      { slug: 'red-garnet', name: 'Natural Red Garnet', spec: '6.10 Carat · Cushion Cut', price: 'LKR 120,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAtbOaUI8qw2HmCO9axrpLDby0mneZADwRTbRoOZJP3S5qrPICKxHcPF8Mb_UaecRHCtrPb82xK5QiGoPjzVB7o9kBQrXthXLuCvkCTnrCjRR92gCM4g2UoRXhr0DpPJeZ468FNCFtXnzcsJdnF9UlvpkDe-kuCxSmf8-Jj1tfSynT73SL1WTaMgO64QQ4PURtmK6ag8l6Ev3504AsRlJr0MRP6bWrke6l9_Bd_mnh0WYjllmTS_ctfag' },
+      { slug: 'padparadscha', name: 'Padparadscha Sapphire', spec: '4.30 Carat · Oval Cut', price: 'LKR 550,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBEgHBI46X2RYGHRs-aMnMo84fyFQYGqYQgwXtjOUYkL_gfr7t0qSCrVUuSUqlRm5wFonO8QT5QaPOXHCTyvBCE6aHbo0TE_MCQhmy7R-2-iRIIqUFllUUmY8lyFvT7Z3sAa5QyPi_ldK4XLFy8tnJ3BpYbd2HAY1nRjTqXaHSEKzs3rr0O7rtewllpWhIQdxu2U1YcRI7BEY7fSC2NaNL5lzqCqK6D6_mWeBNADCB1HttQusRN6Ma_TsE' },
+      { slug: 'white-sapphire', name: 'Natural White Sapphire', spec: '7.20 Carat · Round Cut', price: 'LKR 180,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCYBpKqLwX_XT6FkW0sPHamBVqDB64kMapesxxGxtZNNNkN8erD89ePPM7Gz3nDsQHWK0zZ_YQpGD0Uqiig-HJ2k3b12sbS2bz3sy3L8BcUi7obyODx4IXnbMPQsfDHAxkjPEdWy5n53nJI0Wx4y56avwrCXOenBk1Lt_7SvDvzwiMDkAxbntUGihsOTIWEH8Sf2bo8Rwc8Azj1xnO94lfEnx9iNJ08gqAEO0aFW9-xgOpdJO7OUdM5Y3IEhWM' },
+      { slug: 'royal-ring', name: 'Royal Blue Sapphire Ring', spec: '18K Champagne Gold', price: 'LKR 185,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrDJqao3IaRbaWcBXy2h5Qz4aUSDgfmJcVffC8qKn14Y2AcBAgPc7NHYT-k3LFx95YdRT_0PV7kkct4Y5p6x6i-EEy1H7-fMk_lgtcBaIve2bKNe7kAC9ptfvtr8HWulfLRh1nrmHUE8KRQTA1orATXORcCEkC9nnAWHda0Iw3MqYUMdEB_nZarmOKzHOptkUEwKIZRMRQTXhPL6te0yY8ByureectXTAbaKydkkYerXkcwkE2Gi_PKg2y5s' },
+      { slug: 'pink-necklace', name: 'Elegant Pink Sapphire Necklace', spec: '18K Gold Pendant', price: 'LKR 145,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA3RIsSlwTJbWSMF4CRW2hxyIjXqg_jQ-6ROUZ_NuxonjXTEuedaTxEVEcIBzSZeeyelB0IVOJ5S3Mt-AsZYU29UWK8rAK9wSIos-D__YsRRVdMJ-xeMoQ7_x4oDMVRYhhoDolZdzt2EDigVZCoBYkDW2S2mWGjILGtmsUPOBAyNTzPTba04B5e37X_7SR65QzNtzHzoh5g8k8z58hl3wI4qbJfPol7v0YdYMomdA88hxlg-SyO5OrvnNMZI12R' },
+      { slug: 'sapphire-earrings', name: 'Classic Sapphire Earrings', spec: 'Diamond & Sapphire Drops', price: 'LKR 95,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBrX78OvoCTyGD7MJQ0VkagHVzqwDqupptn65m20AgxB4mis9xjGgHJak5y19NKnVR0pqJ0n-141zxOY2nEAOvlN3qMYozbO-KN986jXs2jWlWqPVKOnkjRXo2Jxbsbaquad8UvdkVGneyicSkLy_L9tiEVox5CSlGDwbJiKg46Kw-8pVRPFYse83osYN5zerpnpLQCuC4NwmNXQU1uPNZxdkf72fUsssMLME0gg1q-vvUxUPMZWB0TZBoztO36i_r8' },
+      { slug: 'engagement-ring', name: 'Timeless Sapphire Engagement Ring', spec: '18K White Gold', price: 'LKR 225,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAvDj_AyiGywCex_76aGoZ_mhpaZridMHYvDCEn3so5f_5SYswRJSwhODGriNlSgyVHaWnHI4Ut4z-MYqruyNXN7IJVdaietuLQgHw6OFgCw9Nq5px--0Pmzlj4sUelPesY7WCioqqheFr00a9lp4YCcA5KqL7MqK822SOpZM_RwXIlnTPKCLwESsDehOnqcFZrzB0vJmBRcX97237RJT6_3kyDJ8-BeexqDxm_rVl44dGsO7i6TfVou22zMr89P-0' },
+      { slug: 'silver-ring', name: 'Beruwala Oval Sapphire Silver Ring', spec: 'Silver Rings · 4.8 g (Sample)', price: 'LKR 48,500', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA6mim51Q4giR7I5PuGbhqCw--2SDIRcsJmwffrWLZTTptf9fQEs9e6tLTuLdqSSy2iSHz4M6CDpoRMbfEmGhMMBkjR044BVuXugUSjeM8ObZsrbM3ZGTtLhfFyUHh22kyf8utfGO1eRbD1Kly40WssxgyykFqSjr2zT889USX5x9udyXiFNTXap5N4RjlGaJGjhvxQzFCaACZafXwc8jpDTfuaAN92Kf4eftRis1NeiwTNPkvC' },
+      { slug: 'silver-necklace', name: 'Ceylon Moonstone Teardrop Silver Necklace', spec: 'Silver Necklaces · 7.2 g (Sample)', price: 'LKR 62,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrA6S2oNPkm7LjZxtN1j5C6Ask-WV_aXIzt1U5Xc9EqUKO_9ZuShXiXVdRvVHaNkmv_hEDfUMqWCnoC0e2AHRZ__KCfK4IB261H4EnzhPVzLlI4nkirPCYj7AAlA1-_q0P2HovJZnuxqhM2bhFG23AwKY3YfeH31VZz4kmzE6-KwTmvH1dPLOcR3tIS4D9H_nNfcQB1YiMDQD2whKqLSWIC-tCSURKSTvuIC5xNjivPGUEjA3uH7Kkz3lN4' },
+      { slug: 'silver-earrings', name: 'White Sapphire Drop Silver Earrings', spec: 'Silver Earrings · 5.4 g pair (Sample)', price: 'LKR 54,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCM1icwK96PrErbw18J3pkjGevqYJQmJTnPwN1eNwrdIqvJbhyTMu_Rd_gnWLsPUEAnXxYOljxZrRPxKOpX0shNkXvT2LTlBM9eBegaqOTX7GkV7jt8_xA98kRQXeuUNcdrNYfIWFGF5JsjQaXBxn3QaZsFoJt7TuneKrecuFffZQBnZXaLDkGs2cmzubzYMyWdCzseUwxbIeEC1rKUqeFoX4D7CTC976MHAirR4D-dTisS60xDZY1Etw' },
+      { slug: 'silver-bracelet', name: 'Galle Filigree Sapphire Silver Cuff', spec: 'Silver Bracelets · 18.5 g (Sample)', price: 'LKR 89,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD59vV9rRsF_CFF6_9vAbafdi7nJ4tSUwOW25adPFyIhswnk6DKIof0WWwYRKzRHyB0H5u-hf3rCZ-F83WKdP8nWRA_yIss5oP8tHhCqehvIU-em61kjgfOTyj89HZauzjZ5cRO2iBcOj7nKjMv249cJ6yq9QVyEcERGzQZPq8Q2BYZUKNWN0-GBuhpEYwRaU4hNwwDe5gi8wrayFAOElcIMUmlCt8YyCfvyZlC8JplDPLaQ8-AqoCIoA' },
+      { slug: 'silver-pendant', name: 'Octagonal Aquamarine Silver Pendant', spec: 'Silver Pendants · 4.1 g (Sample)', price: 'LKR 44,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAgvsxxOcu3MKqmjYtpufTFYU0VPGU8059Y0hvuVsoPJ5zAbUO8NJv3saIxY2BW4RvA1Ij1q7G7molUnsDzrs6bTi5_5zV2HjahFuvwV8DEbs6sB5xe3o6eap-97dmRXFInSOpXPl7UjFUe4H8p0VSAMJSZBmdPph697qyAvePj7zIzLCg-Yso8J6MFBzzV1o-VbWE1rxUGioyLTRtpoEfsgeoxAuIKiytO9DXMW_qKX27D0thjvVGg' },
+      { slug: 'silver-set', name: 'Kandy Coordinated Silver Trio Set', spec: 'Silver Jewellery Sets · 16.0 g set (Sample)', price: 'LKR 135,000', img: 'https://lh3.googleusercontent.com/aida/ALJJyrCY3h-wrCbT0Oy1iGSOkAHkb87nv900S7WLS644zijlLdgYv8HVMubeH2l2YOlJtChscwhk3GGUR-HrV2bJgvkWKqux__50Lr-Ji0d2NjqzwVChr00wFSq5p2d1xTjNfIF3Ch1wponJSsCG17ZEQAR7T1y_CmkDVdIHuQvgo5uLBuKLc6C0SkfX7aGVZXHPBK-lZyVGaO_GuKzlbxhKmtXi0s_e3Vkn0RHIyi_1I4QGinwHZWw' }
+    ];
+    try {
+      const wl = JSON.parse(localStorage.getItem('cgb_wishlist') || '["blue-sapphire","padparadscha"]');
+      const wlLink = document.querySelector('a[aria-label="Wishlist"] span:last-child');
+      if (wlLink) wlLink.textContent = wl.length;
+    } catch (e) {}
+    const mobileNav = document.getElementById('mobile-nav-drawer');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    mobileMenuBtn?.addEventListener('click', () => { mobileNav?.showModal(); mobileMenuBtn.setAttribute('aria-expanded', 'true'); });
+    document.getElementById('close-mobile-menu-btn')?.addEventListener('click', () => { mobileNav?.close(); mobileMenuBtn?.setAttribute('aria-expanded', 'false'); });
+    document.querySelectorAll('.mobile-nav-link').forEach(el => {
+      el.addEventListener('click', () => { mobileNav?.close(); mobileMenuBtn?.setAttribute('aria-expanded', 'false'); });
+    });
+    const accountModal = document.getElementById('account-modal');
+    document.getElementById('open-account-btn')?.addEventListener('click', () => accountModal?.showModal());
+    document.getElementById('close-account-btn')?.addEventListener('click', () => accountModal?.close());
+    const searchModal = document.getElementById('search-modal');
+    const searchInput = document.getElementById('vault-search-input');
+    const searchResults = document.getElementById('vault-search-results');
+    function renderSearch(query = '') {
+      const q = query.trim().toLowerCase();
+      const matches = vaultCatalog.filter(item => item.name.toLowerCase().includes(q) || item.spec.toLowerCase().includes(q));
+      if (!searchResults) return;
+      searchResults.innerHTML = matches.length ? matches.map(item => `
+        <a href="product.html?item=${item.slug}" class="flex items-center gap-gutter-md p-gutter-sm border border-outline-variant hover:border-primary transition-colors">
+          <img src="${item.img}" alt="${item.name}" class="w-14 h-14 object-cover bg-surface shrink-0">
+          <div class="flex-1 min-w-0"><p class="font-headline text-title-md text-on-surface truncate">${item.name}</p><p class="font-mono text-label-sm text-on-surface-variant">${item.spec}</p></div>
+          <span class="font-title text-body-md text-primary tabular-nums shrink-0">${item.price}</span>
+        </a>
+      `).join('') : '<p class="font-body text-body-md text-on-surface-variant py-gutter-md text-center">No matching specimens found.</p>';
+    }
+    document.getElementById('open-search-btn')?.addEventListener('click', () => { renderSearch(''); searchModal?.showModal(); searchInput?.focus(); });
+    document.getElementById('close-search-btn')?.addEventListener('click', () => searchModal?.close());
+    searchInput?.addEventListener('input', (e) => renderSearch(e.target.value));
+    renderBag();
+  </script>
+
+
+</body></html>
